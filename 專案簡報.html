@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>期末專案簡報｜QuickTalk 無障礙跨語言輔助溝通介面</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --navy-950: #020617;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --indigo-900: #1e3a8a;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.12);
+      --font-sans: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+      --font-emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: var(--font-mono);
+    }
+
+    /* Sticky Top Action Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-icon {
+      font-family: var(--font-emoji);
+      font-size: 1.3rem;
+      background: rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      gap: 3px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover {
+      color: #ffffff;
+    }
+
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+    }
+
+    .nav-pill.is-accent {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      border-color: transparent;
+    }
+
+    .nav-pill.is-accent:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Main Layout Grid */
+    .layout {
+      max-width: 1420px;
+      margin: 22px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC */
+    .toc-sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toc-title {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding-left: 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-body);
+      transition: all 0.14s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--bg-subtle);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .toc-link.is-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .toc-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--navy-800);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .toc-link.is-active .toc-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .toc-rubric-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rubric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rubric-tag {
+      font-weight: 800;
+      color: var(--navy-800);
+      background: #f1f5f9;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Main Content Stack */
+    .content-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .deck-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-md);
+      scroll-margin-top: 78px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(145deg, #0f172a 0%, #172554 55%, #0f766e 100%);
+      color: #ffffff;
+      border: none;
+      padding: 34px 36px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #e0f2fe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 2.8vw, 2.45rem);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 22px;
+      font-size: 1.04rem;
+      color: #e2e8f0;
+      max-width: 900px;
+      line-height: 1.65;
+    }
+
+    .hero-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .link-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .link-card.is-video {
+      border-color: rgba(253, 224, 71, 0.55);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .link-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .badge-chip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fef08a;
+      white-space: nowrap;
+    }
+
+    .badge-chip.is-green {
+      background: rgba(16, 185, 129, 0.28);
+      color: #a7f3d0;
+    }
+
+    .placeholder-input-box {
+      background: rgba(2, 6, 23, 0.48);
+      border: 1.5px dashed rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: #fde68a;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+
+    .link-card-note {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .link-card-note a {
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--navy-900);
+      line-height: 1.3;
+    }
+
+    .rubric-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      white-space: nowrap;
+    }
+
+    .lead-text {
+      margin: 0 0 18px;
+      font-size: 0.98rem;
+      color: var(--text-body);
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      break-inside: avoid;
+    }
+
+    .info-card.is-blue {
+      border-top: 4px solid var(--primary);
+    }
+
+    .info-card.is-teal {
+      border-top: 4px solid var(--teal);
+    }
+
+    .info-card.is-amber {
+      border-top: 4px solid var(--amber);
+    }
+
+    .info-card.is-emerald {
+      border-top: 4px solid var(--emerald);
+    }
+
+    .info-card h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .info-card p, .info-card li {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .mini-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      margin-top: 16px;
+      break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--navy-900);
+      color: #f8fafc;
+      font-weight: 800;
+      padding: 11px 14px;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-body);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .status-pass {
+      display: inline-block;
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Figures & Screenshots */
+    .figure-card {
+      margin: 0;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      break-inside: avoid;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .figure-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .figure-img-wrap {
+      background: #0f172a;
+      padding: 8px;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .figure-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 7px;
+      object-fit: contain;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      opacity: 0.88;
+      pointer-events: none;
+    }
+
+    .figure-caption {
+      padding: 12px 15px;
+      font-size: 0.87rem;
+      color: var(--text-body);
+      line-height: 1.55;
+      border-top: 1px solid var(--border-soft);
+      background: #ffffff;
+    }
+
+    .figure-caption strong {
+      color: var(--navy-900);
+    }
+
+    .sample-output {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-left: 3px solid var(--primary);
+      font-size: 0.82rem;
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    /* Hero Figure Dark Frame */
+    .hero-figure {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(2, 6, 23, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-figure .figure-img-wrap {
+      background: transparent;
+      padding: 10px;
+    }
+
+    .hero-figure-cap {
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.78);
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    /* Iterative Prompt Cards */
+    .stage-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      background: #ffffff;
+      margin-top: 18px;
+      break-inside: avoid;
+    }
+
+    .stage-block:first-of-type {
+      margin-top: 0;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stage-badge {
+      background: var(--indigo-900);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 10px 0;
+      border: 1px solid #334155;
+    }
+
+    .prompt-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .insight-callout {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber);
+      font-size: 0.89rem;
+      color: #78350f;
+      line-height: 1.6;
+    }
+
+    .insight-callout strong {
+      color: #92400e;
+    }
+
+    /* Smart AI Screenshot Slot */
+    .ai-shot-slot {
+      margin-top: 12px;
+    }
+
+    .ai-shot-real {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .ai-shot-placeholder {
+      border: 2px dashed #94a3b8;
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-body);
+    }
+
+    .ai-shot-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: #dbeafe;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      font-family: var(--font-emoji);
+      flex-shrink: 0;
+    }
+
+    .ai-shot-placeholder h4 {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .ai-shot-placeholder p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .ai-shot-filename {
+      font-family: var(--font-mono);
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* SVG Flowchart Frame */
+    .svg-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+
+    /* Gallery spacing */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-wide {
+      grid-column: 1 / -1;
+    }
+
+    /* Slide Presentation Mode */
+    .slide-controls {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.95);
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.38);
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .slide-ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .slide-ctrl-btn:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .slide-ctrl-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #fde68a;
+      white-space: nowrap;
+      padding: 0 4px;
+    }
+
+    body.slide-mode .layout {
+      grid-template-columns: 1fr;
+      max-width: 1180px;
+      margin-bottom: 92px;
+    }
+
+    body.slide-mode .toc-sidebar {
+      display: none;
+    }
+
+    body.slide-mode .deck-section {
+      display: none;
+      animation: fadeSlideIn 0.24s ease;
+    }
+
+    body.slide-mode .deck-section.is-current {
+      display: block;
+    }
+
+    body.slide-mode .slide-controls {
+      display: inline-flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0.35; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(2, 6, 23, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 12px;
+      cursor: zoom-out;
+    }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 84vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .lightbox-cap {
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+      max-width: 920px;
+    }
+
+    .note-strip {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--rose-soft);
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .report-footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      padding: 8px 0 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1060px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .toc-sidebar {
+        position: static;
+      }
+      .grid-3, .gallery-grid, .hero-links-grid, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .topbar, .toc-sidebar, .slide-controls, .lightbox, .zoom-hint {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .deck-section {
+        display: block !important;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 18px;
+        padding: 18px 20px;
+        break-inside: auto;
+      }
+      .hero-section {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Action Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="brand-icon" aria-hidden="true">🗣️</span>
+        <span>QuickTalk 期末專案簡報</span>
+      </div>
+
+      <div class="mode-switcher" role="group" aria-label="檢視模式切換">
+        <button id="btn-mode-report" class="mode-btn is-active" type="button">📄 完整簡報模式</button>
+        <button id="btn-mode-slide" class="mode-btn" type="button">🖥️ 投影片翻頁模式</button>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="nav-pill is-accent" href="./index.html" target="_blank" rel="noopener">🚀 開啟實作網頁</a>
+        <a class="nav-pill" href="./錄影簡報.html" target="_blank" rel="noopener">🎬 語音錄影版</a>
+        <button id="btn-print" class="nav-pill" type="button">🖨️ 列印 / 存成 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sticky Table of Contents -->
+    <aside class="toc-sidebar" aria-label="簡報章節目錄">
+      <h2 class="toc-title">簡報目錄</h2>
+      <ul class="toc-list" id="toc-list">
+        <li><a class="toc-link is-active" href="#sec-hero" data-section="0"><span class="toc-num">0</span>首頁與繳交連結</a></li>
+        <li><a class="toc-link" href="#sec-models" data-section="1"><span class="toc-num">1</span>一、使用的模型</a></li>
+        <li><a class="toc-link" href="#sec-purpose" data-section="2"><span class="toc-num">2</span>二、專案達成目的</a></li>
+        <li><a class="toc-link" href="#sec-process" data-section="3"><span class="toc-num">3</span>三、模型調整與引導</a></li>
+        <li><a class="toc-link" href="#sec-results" data-section="4"><span class="toc-num">4</span>四、專案最終成果</a></li>
+        <li><a class="toc-link" href="#sec-reflection" data-section="5"><span class="toc-num">5</span>五、專案反思說明</a></li>
+        <li><a class="toc-link" href="#sec-integrity" data-section="6"><span class="toc-num">6</span>六、AI 協作聲明表</a></li>
+      </ul>
+
+      </aside>
+
+    <!-- Main Presentation Sections -->
+    <main class="content-stack" id="content-stack">
+      <!-- SECTION 0: Hero & Required Links -->
+      <section class="deck-section hero-section is-current" id="sec-hero" data-slide="0">
+        <div class="hero-kicker">期末專案簡報｜非 Colab 純前端互動網頁實作 × 雙軌 AI 輔助溝通</div>
+        <h1 class="hero-title">QuickTalk：情境圖卡 × AI 智慧潤飾 × 雙向無障礙溝通介面</h1>
+        <p class="hero-subtitle">
+          專為<strong>「暫時／術後失聲患者、表達退化長輩、以及跨語言外籍旅客」</strong>打造的零門檻互動溝通網頁。免打字、免登入，透過三段式圖卡點選即可在 3 秒內組合中英日語句、進行禮貌潤飾、語音朗讀，並支援全螢幕高對比字卡與「對方快速回覆」雙向互動閉環。
+        </p>
+
+        <!-- Required Top-Page Submission Links -->
+        <div class="hero-links-grid">
+          <div class="link-card is-video">
+            <div class="link-card-head">
+              <span class="link-card-title">🎬 1. 專案介紹 YouTube 影片（三分鐘內）</span>
+              <span class="badge-chip">⏱️ 約 02:30｜必附首頁</span>
+            </div>
+            <div class="placeholder-input-box"><a href="https://www.youtube.com/watch?v=oscKcjg-5wY" target="_blank" rel="noopener" style="color: #fde68a; font-weight: 700;">https://www.youtube.com/watch?v=oscKcjg-5wY</a></div>
+            <p class="link-card-note">
+              權限檢查（註一）：請設為「<strong>公開</strong>」或「<strong>不公開（知道連結者皆可觀看）</strong>」。<br />
+              可直接使用同資料夾內的 <a href="./錄影簡報.html" target="_blank" rel="noopener">錄影簡報.html</a>（內建 Microsoft Zhiwei 語音與自動換頁）快速錄製。
+            </p>
+          </div>
+
+          <div class="link-card">
+            <div class="link-card-head">
+              <span class="link-card-title">🔗 2. 線上實作展現連結（非 Colab 網頁實作）</span>
+              <span class="badge-chip is-green">註一：確認公開權限</span>
+            </div>
+            <div class="placeholder-input-box">線上體驗：<a href="https://modmaster123.github.io/f01/" target="_blank" rel="noopener" style="color: #7dd3fc; font-weight: 700;">https://modmaster123.github.io/f01/</a></div>
+            <div class="placeholder-input-box">原始碼 Repo：<a href="https://github.com/modmaster123/f01" target="_blank" rel="noopener" style="color: #7dd3fc; font-weight: 700;">https://github.com/modmaster123/f01</a></div>
+            <p class="link-card-note">
+              本機直接體驗：<a href="./index.html" target="_blank" rel="noopener">開啟 QuickTalk 實作網頁 (./index.html)</a>（免後端、支援離線開啟；請以無痕視窗測試部署連結免登入即可操作）。
+            </p>
+          </div>
+        </div>
+
+        <!-- Hero Screenshot: PixPin_2026-12-18_22-42-24.png -->
+        <figure class="hero-figure">
+          <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-42-24.png" data-lightbox-cap="圖 0：QuickTalk 系統首頁與四大情境圖卡總覽（PixPin_2026-12-18_22-42-24.png）">
+            <img src="./PixPin_2026-12-18_22-42-24.png" alt="QuickTalk 系統首頁與四大情境圖卡總覽" />
+            <span class="zoom-hint">🔍 點擊放大</span>
+          </div>
+          <figcaption class="hero-figure-cap">
+            <strong>圖 0｜QuickTalk 系統主畫面總覽</strong>：上方為「三段式語意插槽與輸出控制台」，左側為「四大情境分類與圖卡區」，右側為「常用緊急快捷句與最近使用紀錄」。
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 1: Models Used -->
+      <section class="deck-section" id="sec-models" data-slide="1">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">SECTION 01</span>
+            <h2 class="sec-title">一、介紹你使用的模型</h2>
+          </div>
+          <span class="rubric-pill">雙層混合 AI 與語音架構</span>
+        </div>
+
+        <p class="lead-text">
+          本專案並未直接讓大型語言模型充當打字聊天機器人，而是考量<strong>「無障礙溝通必須零門檻、低延遲，且在無網路診間也能運作」</strong>的原則，採用 <strong>生成式大型語言模型（LLM）＋ 離線自然語言潤飾引擎 ＋ 瀏覽器本地端神經語音合成</strong> 之雙層混合架構：
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card is-blue">
+            <h3>🧠 Google Gemini 2.5 Pro / Flash</h3>
+            <p><strong>類型：</strong>生成式大型語言模型（LLM）</p>
+            <ul>
+              <li><strong>開發期協作：</strong>依據三段式語法約束生成四大台灣在地情境 × 64 張中英日詞卡 JSON，並協助除錯非同步語音與響應式排版。</li>
+              <li><strong>執行期選配 API：</strong>內建 <code>gemini-2.5-flash</code> REST 接口，可選填 API Key 即時產生溫和禮貌的中英日完整句。</li>
+            </ul>
+            <div class="tag-row">
+              <span class="mini-tag">繁中在地語感佳</span>
+              <span class="mini-tag">JSON 輸出穩定</span>
+            </div>
+          </div>
+
+          <div class="info-card is-amber">
+            <h3>⚡ 離線情境自然語言潤飾引擎</h3>
+            <p><strong>類型：</strong>本專案自研輕量級規則與句型模板 NLG</p>
+            <ul>
+              <li>作為 Gemini 雲端潤飾的 <strong>0 毫秒離線備援引擎</strong>，預設啟用免金鑰。</li>
+              <li>依「醫療、餐飲、日常、對答」四種情境自動套用敬語框架與英日對應語法，並去除重複問候語。</li>
+            </ul>
+            <div class="tag-row">
+              <span class="mini-tag">0ms 即時回應</span>
+              <span class="mini-tag">無網路 100% 可用</span>
+            </div>
+          </div>
+
+          <div class="info-card is-teal">
+            <h3>🔊 Web Speech API (SpeechSynthesis)</h3>
+            <p><strong>類型：</strong>瀏覽器原生多語系 TTS 語音合成引擎</p>
+            <ul>
+              <li>將組合後或潤飾後的中（<code>zh-TW</code>）、英（<code>en-US</code>）、日（<code>ja-JP</code>）句子直接唸出。</li>
+              <li>支援 <code>0.8x / 1.0x / 1.2x</code> 語速調整、<code>onvoiceschanged</code> 非同步載入與 <code>cancel()</code> 防連點重疊。</li>
+            </ul>
+            <div class="tag-row">
+              <span class="mini-tag">免後端部署</span>
+              <span class="mini-tag">跨桌機與手機</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 20px; align-items: stretch;">
+          <div class="table-wrap" style="margin-top: 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>比較維度</th>
+                  <th>一般 AI 聊天視窗</th>
+                  <th>QuickTalk（本專案）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>操作門檻</strong></td>
+                  <td>需手動打字提問並等待回覆</td>
+                  <td><strong>純點選 2～3 張圖卡，3 秒組句</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>手部不便／長輩友善</strong></td>
+                  <td>鍵盤小、易按錯字</td>
+                  <td><strong>大按鈕、高對比、一鍵急救快捷句</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>語句穩定度</strong></td>
+                  <td>自由生成偶爾冗長偏離重點</td>
+                  <td><strong>三段式插槽＋雙軌潤飾，零病句</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>斷網韌性與隱私</strong></td>
+                  <td>必須連網且資料須上傳雲端</td>
+                  <td><strong>預設本機離線運作，零隱私外洩</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>雙向互動性</strong></td>
+                  <td>只能單向閱讀文字</td>
+                  <td><strong>全螢幕巨型字卡＋對方快速回覆區</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Real Screenshot: PixPin_2026-12-18_22-42-48.png -->
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-42-48.png" data-lightbox-cap="圖 1：AI 智慧潤飾引擎設定視窗（PixPin_2026-12-18_22-42-48.png）">
+              <img src="./PixPin_2026-12-18_22-42-48.png" alt="AI 智慧潤飾引擎設定視窗" />
+              <span class="zoom-hint">🔍 點擊放大</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>圖 1｜雙軌 AI 引擎設定介面</strong>：系統預設採用「離線情境自然語言潤飾引擎」；若欲體驗即時雲端潤飾，可選填個人 Gemini API Key（僅存於本機瀏覽器 <code>localStorage</code>，不經任何第三方伺服器）。
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Project Purpose & Creativity -->
+      <section class="deck-section" id="sec-purpose" data-slide="2">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">SECTION 02</span>
+            <h2 class="sec-title">二、說明你在這次專案想達成的目的</h2>
+          </div>
+          <span class="rubric-pill">對應評分：創意與實用性（35%）</span>
+        </div>
+
+        <p class="lead-text">
+          生活中「想說卻說不出口」的困境相當普遍，但手機備忘錄字體小、打字慢，在診間或小吃攤隔著櫃檯更是難以閱讀。本專案鎖定以下<strong>三大明確目標使用者</strong>，提出兼具同理心與創新切入點的解決方案：
+        </p>
+
+        <div class="grid-3">
+          <div class="info-card is-blue">
+            <h3>😷 暫時／術後失聲患者</h3>
+            <p><strong>真實痛點：</strong>重感冒急性咽喉炎、聲帶或口腔術後患者在掛號看診時，無法口述疼痛部位與 1～10 分程度，隔桌打字既慢又看不清。</p>
+            <p><strong>解決方式：</strong>切換醫療溝通分頁，3 下點出失聲狀況、症狀部位與疼痛分數，一鍵放大為黑底亮黃巨型字卡。</p>
+          </div>
+          <div class="info-card is-teal">
+            <h3>🧓 表達退化或手部不便長輩</h3>
+            <p><strong>真實痛點：</strong>想喝溫開水、覺得冷、想去洗手間，但打字速度慢且常誤觸小鍵盤，容易因無法表達需求而焦躁。</p>
+            <p><strong>解決方式：</strong>高對比大型 Emoji 圖卡＋右側固定 8 句急救快捷句，搭配「退回上一步」與語音朗讀，大幅降低操作壓力。</p>
+          </div>
+          <div class="info-card is-amber">
+            <h3>🌏 跨語言外籍旅客</h3>
+            <p><strong>真實痛點：</strong>在台灣小吃攤與手搖飲店面對「不要加香菜與蔥花、去冰微糖、完全不要辣、不用免洗餐具」等客製需求難以開口溝通。</p>
+            <p><strong>解決方式：</strong>點圖卡即可同時輸出繁中字卡給店家看，並同步支援英文（EN）與日文（JA）翻譯與多語語音播放。</p>
+          </div>
+        </div>
+
+        <h3 style="margin: 24px 0 12px; font-size: 1.15rem; font-weight: 800; color: var(--navy-900);">💡 三大核心目標與創新切入角度</h3>
+        <div class="grid-3">
+          <div class="info-card is-emerald">
+            <h3>① 三段式語意插槽</h3>
+            <p>將溝通拆解為 <strong>「① 起手／主詞」＋「② 狀態／品項」＋「③ 需求／程度（最多複選 3 項）」</strong>，兼顧組合彈性與文法零錯誤。</p>
+          </div>
+          <div class="info-card is-emerald">
+            <h3>② 雙向溝通閉環（創新點）</h3>
+            <p>突破一般輔助溝通卡只能「單向秀字給你看」的盲點，在全螢幕字卡底部獨創 <strong>「🤝 對方快速回覆區」</strong>，醫護或店員點一下即可立即回應確認。</p>
+          </div>
+          <div class="info-card is-emerald">
+            <h3>③ 離線優先雙軌韌性（創新點）</h3>
+            <p>以 <strong>離線情境潤飾引擎為主、Gemini API 為可選加值</strong>，在醫院地下室或無網路環境依然 100% 穩定可用，並確保敏感症狀不外傳。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Iterative Process & AI Prompt Screenshots -->
+      <section class="deck-section" id="sec-process" data-slide="3">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">SECTION 03</span>
+            <h2 class="sec-title">三、以文字＋截圖呈現專案重點（模型調整與引導過程）</h2>
+          </div>
+          <span class="rubric-pill">特別注意＆註二專區</span>
+        </div>
+
+        <div class="note-strip" style="margin-top: 0; margin-bottom: 18px;">
+          <strong>⚠️ 特別注意與註二提醒：</strong>文字生成類佐證截圖需<strong>連同 AI 模型操作介面視窗（含您輸入的 Prompt 與生成文字結果）</strong>一起截取。將圖片存入 <code>screenshots/ai_prompt_01.png</code> ～ <code>03.png</code> 後，下方預留區塊會自動顯示為您的實錄截圖。
+        </div>
+
+        <!-- Stage 1 -->
+        <article class="stage-block">
+          <div class="stage-header">
+            <span class="stage-badge">迭代階段一</span>
+            <h3 class="stage-title">從雜亂詞彙表到「四大台灣在地情境 × 三段式語意插槽」結構化詞庫</h3>
+          </div>
+          <p style="margin: 0 0 8px; font-size: 0.93rem; color: var(--text-body);">
+            <strong>遭遇問題與調整策略：</strong>初版請 AI 發想詞彙時，產出結果混雜「單字」與「完整句」（如同時出現「水」與「我想要喝一杯溫水」），直接串接會出現重複主詞的病句。因此改用<strong>嚴格插槽約束與 JSON Schema Prompt</strong>，要求拆分為 <code>subject</code>、<code>state</code>、<code>need</code> 三欄，並融入台灣醫療與餐飲用語。
+          </p>
+          <div class="prompt-box"><span class="prompt-label">PROMPT 01｜實際輸入指令</span>
+我正在開發「QuickTalk 無障礙輔助溝通網頁」，請協助設計 JSON 格式的溝通詞卡資料庫。
+規範如下：
+1. 分為四大情境：daily（日常生理需求）、medical（身體不適／醫療溝通）、dining（外食點餐客製）、response（情緒與簡易對答）。
+2. 每個情境嚴格拆成三個語意插槽：subject（4張）、state（6張）、need（6張），共 64 張詞卡，確保「subject + state + need」直接串接後語意通順、不重複主詞。
+3. 詞彙須貼近台灣日常生活（例如：疼痛程度 7～8 分、不要加香菜與蔥花、去冰微糖、失聲無法說話）。
+4. 每張卡必須包含欄位：id, category, slot, emoji, zh, en, ja。請直接輸出合法 JSON。</div>
+
+          <div class="prompt-box"><span class="prompt-label">MODEL OUTPUT EXCERPT｜生成結果摘錄（vocab_cards.json）</span>
+{ "id": "m_s1", "category": "medical", "slot": "subject", "emoji": "😷", "zh": "我目前失聲無法說話", "en": "I currently lost my voice and cannot speak", "ja": "今、声が出なくて話せません" },
+{ "id": "f_n1", "category": "dining", "slot": "need", "emoji": "🌿", "zh": "不要加香菜與蔥花", "en": "no cilantro or green onions", "ja": "パクチーとネギ抜きで" }</div>
+
+          <div class="ai-shot-slot">
+            <img class="ai-shot-real" src="./screenshots/ai_prompt_01.png" alt="AI 模型階段一操作介面截圖" onload="this.nextElementSibling.hidden=true;this.hidden=false;" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" hidden />
+            <div class="ai-shot-placeholder">
+              <div class="ai-shot-icon">🤖</div>
+              <div>
+                <h4>預留截圖 1：Gemini / ChatGPT 對話操作介面（Prompt 01 與生成 JSON 畫面）</h4>
+                <p>請將包含輸入框、Prompt 01 與回覆文字的完整視窗截圖，存為 <span class="ai-shot-filename">screenshots/ai_prompt_01.png</span>（儲存後重整此網頁即可自動嵌入顯示）。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-callout">
+            <strong>本人理解與手動修改說明：</strong>我以 Python <code>json.load()</code> 驗證產出資料確認為 <strong>4 大分類、64 張詞卡、8 句快捷句、5 個對方回覆</strong>，並同步匯出為掛載於 <code>window.QUICKTALK_DATA</code> 的 <code>vocab_data.js</code>，解決本機雙擊 <code>file://</code> 開啟網頁讀取 JSON 遭遇的 CORS 封鎖。此外，我手動精簡部分重複的英文片語，並將 <code>need</code> 插槽改為支援<strong>最多 3 項複選</strong>（符合點餐實際習慣）。
+          </div>
+        </article>
+
+        <!-- Stage 2 -->
+        <article class="stage-block">
+          <div class="stage-header">
+            <span class="stage-badge">迭代階段二</span>
+            <h3 class="stage-title">Web Speech API 非同步語音除錯與「雙軌禮貌潤飾引擎」引導</h3>
+          </div>
+          <p style="margin: 0 0 8px; font-size: 0.93rem; color: var(--text-body);">
+            <strong>遭遇問題與調整策略：</strong>實測發現 Chrome 瀏覽器初次呼叫 <code>getVoices()</code> 常回傳空陣列、連續點擊語音按鈕會造成佇列重疊延遲；另外原始詞卡串接語氣較生硬，需要設計能兼顧雲端與離線的雙軌潤飾機制。
+          </p>
+          <div class="prompt-box"><span class="prompt-label">PROMPT 02｜實際輸入指令</span>
+我在實作網頁版 TTS 語音朗讀與句子潤飾時遇到兩個問題，請幫我設計修正方案：
+1. Web Speech API 在 Chrome 初次執行 getVoices() 常拿不到 zh-TW 語音，且連點按鈕時聲音會排隊延遲。請說明如何正確搭配 onvoiceschanged 與 speechSynthesis.cancel() 處理。
+2. 我想做出「雙軌 AI 禮貌潤飾」：有填 Gemini API Key 時呼叫 gemini-2.5-flash 回傳 {"zh_polite","en_polite","ja_polite"} JSON；沒填 Key 或離線時，自動降級為本地情境潤飾函式，且需避免英文句重複出現 "Hello! Hello"。</div>
+
+          <div class="prompt-box"><span class="prompt-label">KEY CODE｜實作核心摘錄（節錄自 app.js）</span>
+window.speechSynthesis.cancel(); // 每次朗讀前先清除前一段佇列，防止連點重疊
+const utterance = new SpeechSynthesisUtterance(textToSpeak);
+utterance.lang = lang;
+utterance.rate = rate;
+const matchedVoice = pickVoice(lang); // 優先比對 zh-TW，找不到再退回 zh 前綴
+if (matchedVoice) utterance.voice = matchedVoice;
+window.speechSynthesis.speak(utterance);</div>
+
+          <div class="ai-shot-slot">
+            <img class="ai-shot-real" src="./screenshots/ai_prompt_02.png" alt="AI 模型階段二操作介面截圖" onload="this.nextElementSibling.hidden=true;this.hidden=false;" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" hidden />
+            <div class="ai-shot-placeholder">
+              <div class="ai-shot-icon">🛠️</div>
+              <div>
+                <h4>預留截圖 2：Gemini / ChatGPT 對話操作介面（Prompt 02 語音除錯與雙軌設計）</h4>
+                <p>請截取包含操作介面、Prompt 02 與模型解釋內容的畫面，存為 <span class="ai-shot-filename">screenshots/ai_prompt_02.png</span>。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-callout">
+            <strong>本人理解與除錯修復：</strong>我理解 Chromium 的語音清單屬非同步載入，必須綁定 <code>onvoiceschanged</code> 事件才能精準匹配繁中發音人。此外，透過撰寫 Node.js 自動化驗證腳本，我親自抓出初版 <code>assembleRawSentence()</code> 回傳鍵名為 <code>st</code> 而潤飾函式誤讀為 <code>state</code> 導致漏掉症狀詞的 Bug，並統一欄位命名與加入 <code>!/^(Hello|Excuse me)/i.test(enCore)</code> 去除英文重複問候語。
+          </div>
+        </article>
+
+        <!-- Stage 3 -->
+        <article class="stage-block">
+          <div class="stage-header">
+            <span class="stage-badge">迭代階段三</span>
+            <h3 class="stage-title">遠距高對比無障礙巨型字卡與「雙向快速回覆」介面優化</h3>
+          </div>
+          <p style="margin: 0 0 8px; font-size: 0.93rem; color: var(--text-body);">
+            <strong>遭遇問題與調整策略：</strong>隔著診桌或小吃攤櫃檯（約 50～100 公分），一般 16～20px 網頁文字難以快速閱讀，戶外反光也影響辨識；因此引導 AI 設計自適應巨型字級與深淺雙高對比主題，並由本人加入「對方快速回覆區」。
+          </p>
+          <div class="prompt-box"><span class="prompt-label">PROMPT 03｜實際輸入指令</span>
+請幫我設計 QuickTalk 的全螢幕放大字卡 CSS 與互動邏輯：
+1. 主文字使用 clamp(2.1rem, 4.4vw, 3.85rem) 粗體字，確保從手機到 1440px 桌機螢幕都不會換行裁切。
+2. 提供「深色高對比（黑底 #020617 配亮黃字 #fde047）」與「淺色高對比（白底 #ffffff 配深藍字 #1e3a8a）」一鍵切換。
+3. 在畫面最下方增加「對方快速回覆區」，放置 5 個大按鈕讓醫師或店員一鍵點選回應，點選後上方顯示綠色確認橫幅。</div>
+
+          <div class="ai-shot-slot">
+            <img class="ai-shot-real" src="./screenshots/ai_prompt_03.png" alt="AI 模型階段三操作介面截圖" onload="this.nextElementSibling.hidden=true;this.hidden=false;" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" hidden />
+            <div class="ai-shot-placeholder">
+              <div class="ai-shot-icon">🎨</div>
+              <div>
+                <h4>預留截圖 3：Gemini / ChatGPT 對話操作介面（Prompt 03 高對比字卡設計）</h4>
+                <p>請截取包含操作介面、Prompt 03 與 CSS／互動說明之畫面，存為 <span class="ai-shot-filename">screenshots/ai_prompt_03.png</span>。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-callout">
+            <strong>本人理解與客製擴充：</strong><code>clamp(最小值, 視窗比例, 最大值)</code> 可讓文字跨裝置等比縮放，且黑底亮黃字對比度超過 15:1（遠超 WCAG AAA 7:1 標準）。在此基礎上，我自行新增了 <strong><code>localStorage</code> 自訂個人專屬詞卡功能</strong> 與 <strong><code>#demo=</code> 快速情境網址模式</strong>，提升長期個人化實用性與簡報展示效率。
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 4: Final Results, Architecture SVG, Gallery & Test Table -->
+      <section class="deck-section" id="sec-results" data-slide="4">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">SECTION 04</span>
+            <h2 class="sec-title">四、專案最終成果與穩定性實測</h2>
+          </div>
+          <span class="rubric-pill">對應評分：專案完整度（35%）</span>
+        </div>
+
+        <p class="lead-text">
+          以下為 QuickTalk 系統運作架構圖與<strong>完整 7 張核心功能實機操作截圖</strong>（連同首頁圖 0 與模型設定圖 1，完整收錄全部 9 張實機畫面），並附上 7 項多情境與邊界條件自動化測試紀錄。
+        </p>
+
+        <!-- Inline SVG Architecture Flowchart (100% offline sharp rendering) -->
+        <div class="svg-box" aria-label="QuickTalk 系統架構與雙向溝通流程圖">
+          <svg viewBox="0 0 980 265" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+            <!-- Background label -->
+            <text x="16" y="24" font-family="Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#1e3a8a">QuickTalk 雙軌架構與雙向溝通閉環流程圖</text>
+
+            <!-- Node 1: User Open -->
+            <rect x="16" y="75" width="142" height="90" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <text x="87" y="106" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="13" font-weight="800" fill="#1e3a8a">使用者開啟網頁</text>
+            <text x="87" y="128" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="11.5" fill="#334155">免登入 / 離線可用</text>
+            <text x="87" y="147" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="11" fill="#64748b">四大情境＋自訂詞卡</text>
+
+            <!-- Arrows to Inputs -->
+            <path d="M 158 105 L 196 80" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+            <path d="M 158 135 L 196 168" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+
+            <!-- Node 2A: 3-Slot Builder -->
+            <rect x="200" y="42" width="175" height="68" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2" />
+            <text x="287" y="69" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#0f766e">三段式圖卡組句</text>
+            <text x="287" y="90" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="11" fill="#334155">① 主詞 + ② 狀態 + ③ 需求(×3)</text>
+
+            <!-- Node 2B: Quick Phrase -->
+            <rect x="200" y="136" width="175" height="68" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2" />
+            <text x="287" y="163" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#0f766e">緊急快捷句 / 歷史</text>
+            <text x="287" y="184" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="11" fill="#334155">8 句急救詞・一鍵重用</text>
+
+            <!-- Arrows to Trilingual Engine -->
+            <path d="M 375 76 L 412 108" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+            <path d="M 375 170 L 412 135" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+
+            <!-- Node 3: Dual-Track Polish -->
+            <rect x="416" y="46" width="186" height="154" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+            <text x="509" y="72" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#92400e">✨ 雙軌 AI 智慧潤飾</text>
+            <rect x="430" y="85" width="158" height="46" rx="8" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="509" y="104" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="11" font-weight="800" fill="#78350f">雲端選配：Gemini 2.5</text>
+            <text x="509" y="121" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="10.5" fill="#64748b">有填 API Key 即時潤飾</text>
+            <rect x="430" y="140" width="158" height="46" rx="8" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="509" y="159" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="11" font-weight="800" fill="#78350f">預設：離線情境引擎</text>
+            <text x="509" y="176" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="10.5" fill="#64748b">0ms 禮貌改寫 + 三語對照</text>
+
+            <!-- Arrows to Outputs -->
+            <path d="M 602 102 L 642 78" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+            <path d="M 602 146 L 642 168" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+
+            <!-- Node 4A: TTS -->
+            <rect x="646" y="42" width="158" height="68" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+            <text x="725" y="69" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#0f766e">🔊 多語語音朗讀</text>
+            <text x="725" y="90" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="10.8" fill="#334155">zh-TW / EN / JA 可調語速</text>
+
+            <!-- Node 4B: Fullscreen Card -->
+            <rect x="646" y="136" width="158" height="68" rx="12" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+            <text x="725" y="163" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#fde047">🔍 全螢幕巨型字卡</text>
+            <text x="725" y="184" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="10.8" fill="#e2e8f0">深淺高對比・遠距清晰</text>
+
+            <!-- Arrow to Partner Reply -->
+            <path d="M 804 170 L 838 170" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+
+            <!-- Node 5: Two-Way Closed Loop -->
+            <rect x="842" y="114" width="124" height="106" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+            <text x="904" y="148" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="12.5" font-weight="800" fill="#065f46">🤝 對方快速回覆</text>
+            <text x="904" y="170" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="11" fill="#064e3b">一鍵點擊確認</text>
+            <text x="904" y="190" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="10.8" fill="#047857">完成雙向溝通閉環</text>
+
+            <!-- Feedback loop -->
+            <path d="M 904 220 L 904 244 L 87 244 L 87 167" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4" fill="none" marker-end="url(#arrow)" />
+            <text x="495" y="239" text-anchor="middle" font-family="Microsoft JhengHei, sans-serif" font-size="10.8" font-weight="700" fill="#059669">立即視覺確認回饋，可點擊「清除重選」進行下一輪溝通</text>
+          </svg>
+        </div>
+
+        <!-- Real Screenshot Gallery (Remaining 7 PixPin images) -->
+        <div class="gallery-grid">
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-47-12.png" data-lightbox-cap="圖 2：醫療看診失聲三段式快速組句（PixPin_2026-12-18_22-47-12.png）">
+              <img src="./PixPin_2026-12-18_22-47-12.png" alt="醫療看診失聲三段式快速組句" />
+              <span class="zoom-hint">🔍 點擊放大</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>圖 2｜實測情境一：醫療看診失聲三段式快速組句</strong><br />
+              依序點選 <code>我目前失聲無法說話</code> ＋ <code>喉嚨劇烈疼痛</code> ＋ <code>疼痛程度約 7～8 分</code>，立即同步生成中英日三語。
+              <div class="sample-output">
+                <strong>輸出示例：</strong>我目前失聲無法說話，喉嚨劇烈疼痛，疼痛程度約 7～8 分。
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-47-45.png" data-lightbox-cap="圖 3：AI 智慧禮貌潤飾 Before vs After 三語對照面板（PixPin_2026-12-18_22-47-45.png）">
+              <img src="./PixPin_2026-12-18_22-47-45.png" alt="AI 智慧禮貌潤飾 Before vs After 三語對照面板" />
+              <span class="zoom-hint">🔍 點擊放大</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>圖 3｜實測情境二：AI 智慧禮貌潤飾（Before vs After 對照）</strong><br />
+              一鍵套用情境敬語與感謝結尾，畫面以黃底雙欄清晰對照原始詞卡串接與潤飾後中英日完整句，並可隨時切換還原。
+              <div class="sample-output">
+                <strong>潤飾結果：</strong>不好意思打擾，我目前失聲無法說話，目前喉嚨劇烈疼痛，疼痛程度約 7～8 分。再麻煩您看螢幕協助，謝謝！
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-48-09.png" data-lightbox-cap="圖 4：全螢幕黑底亮黃高對比巨型字卡（PixPin_2026-12-18_22-48-09.png）">
+              <img src="./PixPin_2026-12-18_22-48-09.png" alt="全螢幕黑底亮黃高對比巨型字卡" />
+              <span class="zoom-hint">🔍 點擊放大</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>圖 4｜實測情境三：全螢幕高對比巨型溝通字卡</strong><br />
+              採用 <code>clamp()</code> 自適應巨型粗體與超過 15:1 對比度之黑底亮黃字，隔著診桌或櫃檯一目了然；左上角支援一鍵切換「淺色高對比（戶外強光模式）」。
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-49-19.png" data-lightbox-cap="圖 5：對方快速回覆確認橫幅 — 雙向溝通閉環（PixPin_2026-12-18_22-49-19.png）">
+              <img src="./PixPin_2026-12-18_22-49-19.png" alt="對方快速回覆確認橫幅" />
+              <span class="zoom-hint">🔍 點擊放大</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>圖 5｜核心創新：對方快速回覆區（雙向溝通閉環）</strong><br />
+              醫師、護理師或店員閱讀後直接點選底部 5 個回覆按鈕之一（如「👍 好的，馬上幫您處理」），中央即彈出高辨識度綠色雙語確認橫幅，立即完成雙向互動。
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-51-01.png" data-lightbox-cap="圖 6：台灣外食點餐三項複選與即時語音朗讀（PixPin_2026-12-18_22-51-01.png）">
+              <img src="./PixPin_2026-12-18_22-51-01.png" alt="台灣外食點餐三項複選與即時語音朗讀" />
+              <span class="zoom-hint">🔍 點擊放大</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>圖 6｜實測情境四：台灣在地外食點餐客製複選＋語音朗讀</strong><br />
+              需求欄支援最多 3 項複選（<code>不要加香菜與蔥花</code> ＋ <code>完全不要辣</code> ＋ <code>不用免洗餐具和袋子</code>），截圖中亦可見按鈕轉為 <code>正在朗讀中…</code> 之即時發聲狀態。
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-51-30.png" data-lightbox-cap="圖 7：新增個人專屬溝通詞卡對話框（PixPin_2026-12-18_22-51-30.png）">
+              <img src="./PixPin_2026-12-18_22-51-30.png" alt="新增個人專屬溝通詞卡對話框" />
+              <span class="zoom-hint">🔍 點擊放大</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>圖 7｜個人化擴充：新增專屬溝通詞卡</strong><br />
+              使用者可自由選擇分類、插槽、Emoji 與中英文內容（如「我對花生嚴重過敏」），透過瀏覽器 <code>localStorage</code> 永久保存在本機，保護隱私且重開不遺失。
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card gallery-wide">
+            <div class="figure-img-wrap" data-lightbox-src="./PixPin_2026-12-18_22-52-40.png" data-lightbox-cap="圖 8：緊急快捷句一鍵載入與最近使用紀錄（PixPin_2026-12-18_22-52-40.png）">
+              <img src="./PixPin_2026-12-18_22-52-40.png" alt="緊急快捷句一鍵載入與最近使用紀錄" />
+              <span class="zoom-hint">🔍 點擊放大</span>
+            </div>
+            <figcaption class="figure-caption">
+              <strong>圖 8｜高頻緊急快捷句與歷史紀錄一鍵重用</strong><br />
+              點擊右側「我聽力正常，只是暫時失聲，您可以直接對我說話。」立即載入完整中英日語句，避免他人誤解為聽障；右下角自動保存最近 5 句紀錄供快速重複呼叫。
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Stability Test Table -->
+        <h3 style="margin: 26px 0 6px; font-size: 1.15rem; font-weight: 800; color: var(--navy-900);">✅ 多情境與邊界條件穩定性測試紀錄（7 項實測案例）</h3>
+        <div class="table-wrap" style="margin-top: 8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>編號</th>
+                <th>測試情境與輸入操作</th>
+                <th>預期系統行為</th>
+                <th>實測結果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>T1</strong></td>
+                <td><strong>空白防呆測試：</strong>未選任何詞卡直接按「語音朗讀」或「放大字卡」</td>
+                <td>不開啟空白視窗、不報錯、不觸發 TTS，跳出引導提示</td>
+                <td><span class="status-pass">✔ 通過</span> 顯示 Toast 提示，TTS 呼叫次數 = 0</td>
+              </tr>
+              <tr>
+                <td><strong>T2</strong></td>
+                <td><strong>四大情境三段組句：</strong>依序於日常／醫療／餐飲／對答分頁點選詞卡</td>
+                <td>中英日語句正確串接並同步更新上方插槽麵包屑</td>
+                <td><span class="status-pass">✔ 通過</span> 4 大情境共 64 張詞卡驗證完成</td>
+              </tr>
+              <tr>
+                <td><strong>T3</strong></td>
+                <td><strong>AI 禮貌潤飾一致性：</strong>醫療與餐飲情境觸發智慧潤飾</td>
+                <td>保留所有已選插槽，且餐飲英文不可重複出現 <code>Hello! Hello</code></td>
+                <td><span class="status-pass">✔ 通過</span> 保留症狀與分數，問候語正確去重</td>
+              </tr>
+              <tr>
+                <td><strong>T4</strong></td>
+                <td><strong>需求多選上限防呆：</strong>於「③ 具體需求」連續點選第 4 張圖卡</td>
+                <td>維持最多 3 項上限，自動替換最舊一項並提示使用者</td>
+                <td><span class="status-pass">✔ 通過</span> 正常替換並顯示上限提醒</td>
+              </tr>
+              <tr>
+                <td><strong>T5</strong></td>
+                <td><strong>連點語音穩定度：</strong>連續快速點擊兩次「語音朗讀」</td>
+                <td>第二次點擊須先呼叫 <code>cancel()</code> 清除前一段音訊佇列</td>
+                <td><span class="status-pass">✔ 通過</span> 精確執行 2 次 cancel＋2 次 speak</td>
+              </tr>
+              <tr>
+                <td><strong>T6</strong></td>
+                <td><strong>退回與清除還原：</strong>組句後按「清除重選」再按「退回」</td>
+                <td>清除後恢復提示文字，退回可還原清除前完整組合</td>
+                <td><span class="status-pass">✔ 通過</span> 狀態堆疊完整還原</td>
+              </tr>
+              <tr>
+                <td><strong>T7</strong></td>
+                <td><strong>自訂詞卡持久化：</strong>新增「對花生嚴重過敏」詞卡</td>
+                <td>立即出現於對應分頁並寫入 <code>localStorage</code></td>
+                <td><span class="status-pass">✔ 通過</span> 詞卡數 6→7，儲存鍵驗證無誤</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Reflection -->
+      <section class="deck-section" id="sec-reflection" data-slide="5">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">SECTION 05</span>
+            <h2 class="sec-title">五、專案反思說明</h2>
+          </div>
+          <span class="rubric-pill">對應評分：專案反思＋Demo（30%）</span>
+        </div>
+
+        <div class="info-card is-blue" style="margin-bottom: 16px;">
+          <h3>1. 設計動機回顧</h3>
+          <p>
+            專案靈感來自日常生活觀察：當親友因急性咽喉炎暫時失聲或長輩住院不便開口時，往往只能拿著字體極小的手機備忘錄逐字輸入給醫護人員看；而在台灣小吃攤，外籍旅客也常難以表達「不要香菜、微糖去冰」。我希望能做出一個 <strong>「不用註冊登入、不用打字、3 秒讓對方看懂還能一鍵回覆」</strong> 的務實無障礙工具。
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="info-card is-amber">
+            <h3>🛠️ 難題 1：離線讀檔 CORS</h3>
+            <p>直接以 <code>fetch('./vocab_cards.json')</code> 在本機雙擊 <code>index.html</code>（<code>file://</code>）會被瀏覽器 CORS 阻擋。</p>
+            <p><strong>解法：</strong>同時維護純資料備份 <code>vocab_cards.json</code> 與掛載於 <code>window.QUICKTALK_DATA</code> 的 <code>vocab_data.js</code>，離線免架伺服器也能 100% 載入。</p>
+          </div>
+          <div class="info-card is-amber">
+            <h3>🛠️ 難題 2：潤飾漏詞與重複問候</h3>
+            <p>初版 <code>assembleRawSentence()</code> 回傳鍵名為 <code>st</code>，但潤飾函式誤讀為 <code>state</code> 導致漏接中間症狀詞；餐飲英文也易重複 <code>Hello! Hello</code>。</p>
+            <p><strong>解法：</strong>以自動化測試腳本逐欄比對，統一欄位命名並補上問候前綴正規表達式去重。</p>
+          </div>
+          <div class="info-card is-amber">
+            <h3>🛠️ 難題 3：語音非同步與裝置差異</h3>
+            <p>Chrome 初次執行 <code>getVoices()</code> 會回傳空陣列，且連點按鈕易造成音訊排隊重疊。</p>
+            <p><strong>解法：</strong>綁定 <code>onvoiceschanged</code> 與 <code>zh-TW → zh</code> 漸進匹配，朗讀前先呼叫 <code>cancel()</code>，並於缺少語音包時引導改用巨型字卡。</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="info-card is-teal">
+            <h3>⚖️ 設計上的取捨（Trade-offs）與目前限制</h3>
+            <ul>
+              <li><strong>刻意放棄帳號登入與強制雲端 API：</strong>雖然自由造句彈性略低於純 ChatGPT 對話，但換來 <strong>零隱私外洩風險（症狀不需上傳他人伺服器）</strong>、零維運費，以及醫院無網路環境 100% 可用的高度可靠性。</li>
+              <li><strong>目前限制一：</strong>Web Speech API 的自然度仍取決於使用者裝置內建之作業系統語音包（Windows / macOS / iOS / Android 音色不同）。</li>
+              <li><strong>目前限制二：</strong>自訂詞卡若未填寫英日翻譯，離線模式下僅以原文顯示，需連線 Gemini API 才會動態翻譯。</li>
+            </ul>
+          </div>
+          <div class="info-card is-emerald">
+            <h3>🚀 未來可改進方向</h3>
+            <ul>
+              <li><strong>PWA 離線桌面安裝：</strong>加入 Service Worker 與 Manifest，讓長輩在手機主畫面一鍵點開，體驗如同原生 App。</li>
+              <li><strong>擴大在地多元語系：</strong>新增台語（閩南語）、客語及東南亞語系（印尼語、越南語）詞卡，照顧更多外籍看護與照護家庭。</li>
+              <li><strong>互動身體部位圖（Body Map）：</strong>於醫療分頁加入人體插圖，讓失聲患者直接點擊頭、喉嚨、胸口、胃部即可精準帶入疼痛部位。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: AI Collaboration & Academic Integrity -->
+      <section class="deck-section" id="sec-integrity" data-slide="6">
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">SECTION 06</span>
+            <h2 class="sec-title">六、生成式 AI 協作聲明與理解說明總表</h2>
+          </div>
+          <span class="rubric-pill">對應註二、註三學術誠信</span>
+        </div>
+
+        <p class="lead-text">
+          本專案所有需求定義、台灣在地情境篩選、雙向互動創意發想、測試案例撰寫、除錯修復與最終檢核均由本人主導完成；以下透明列舉生成式 AI 協助項目與本人理解後之實質調整：
+        </p>
+
+        <div class="table-wrap" style="margin-top: 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>協作項目</th>
+                <th>生成式 AI 協助內容</th>
+                <th>本人理解、驗證與自行修改說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>三語情境詞庫設計</strong></td>
+                <td>依我訂定之三段式插槽規範生成 64 張圖卡與 8 句快捷句草稿</td>
+                <td>逐一核對台灣醫療與餐飲習慣用語（疼痛 1～10 分、去冰微糖、不要香菜），修正冗長英文片語，並以 Python 驗證 JSON 格式與欄位完整性。</td>
+              </tr>
+              <tr>
+                <td><strong>前端互動與 CSS 排版</strong></td>
+                <td>協助產生響應式 Grid 佈局與全螢幕 <code>clamp()</code> 高對比樣式草稿</td>
+                <td>本人設計並調整兩欄比例與字級，主動新增「對方快速回覆區」、「自訂詞卡 <code>localStorage</code> 持久化」與 <code>#demo=</code> 快捷狀態切換。</td>
+              </tr>
+              <tr>
+                <td><strong>TTS 除錯與雙軌潤飾</strong></td>
+                <td>提供 Web Speech API 非同步載入解方與 Gemini REST API 呼叫範例</td>
+                <td>本人完整理解 <code>onvoiceschanged</code> 與 <code>cancel()</code> 機制，並透過 Node.js 測試抓出 <code>parts.state</code> 漏接與英文重複問候 Bug。</td>
+              </tr>
+              <tr>
+                <td><strong>簡報整理與錄影工具</strong></td>
+                <td>協助整理實測紀錄為結構化簡報並產出語音導覽錄影頁面</td>
+                <td>所有截圖、內容與測試數據皆來自資料夾內實際程式碼與真實操作畫面，絕無虛構功能或未驗證數據。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="insight-callout" style="margin-top: 18px;">
+          <strong>繳交前最後確認清單：</strong>
+          ✅ ① 首頁已填入 <strong>YouTube 介紹影片連結（3 分鐘內）</strong>：<a href="https://www.youtube.com/watch?v=oscKcjg-5wY" target="_blank" rel="noopener">watch?v=oscKcjg-5wY</a>（請確認設為公開或不公開）；
+          ✅ ② 首頁已填入 <strong>GitHub Pages 線上實作與原始碼網址</strong>（請用無痕視窗測試權限符合註一）；
+          ③ 最後請確認已將 3 張包含 AI 聊天操作介面的截圖存入 <code>screenshots/ai_prompt_01.png</code> ～ <code>03.png</code>（註二）。
+        </div>
+      </section>
+
+      <footer class="report-footer">
+        QuickTalk 期末專案簡報｜離線自足互動版（<code>專案簡報.html</code>）· 已整合全部 9 張實機截圖與雙檢視模式
+      </footer>
+    </main>
+  </div>
+
+  <!-- Slide Mode Bottom Floating Controls -->
+  <div class="slide-controls" id="slide-controls" role="region" aria-label="投影片翻頁控制列">
+    <button class="slide-ctrl-btn" id="btn-prev-slide" type="button">⏮ 上一節</button>
+    <span class="slide-counter" id="slide-counter">第 1 / 7 節</span>
+    <button class="slide-ctrl-btn" id="btn-next-slide" type="button">下一節 ⏭</button>
+  </div>
+
+  <!-- Click-to-Zoom Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightbox-img" src="" alt="放大檢視截圖" />
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const sections = Array.from(document.querySelectorAll(".deck-section"));
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      const btnModeReport = document.getElementById("btn-mode-report");
+      const btnModeSlide = document.getElementById("btn-mode-slide");
+      const btnPrint = document.getElementById("btn-print");
+      const btnPrevSlide = document.getElementById("btn-prev-slide");
+      const btnNextSlide = document.getElementById("btn-next-slide");
+      const slideCounter = document.getElementById("slide-counter");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCap = document.getElementById("lightbox-cap");
+
+      const state = {
+        mode: "report",
+        currentSlide: 0
+      };
+
+      function updateSlideUI() {
+        sections.forEach((sec, idx) => {
+          sec.classList.toggle("is-current", idx === state.currentSlide);
+        });
+        tocLinks.forEach((link, idx) => {
+          link.classList.toggle("is-active", idx === state.currentSlide);
+        });
+        slideCounter.textContent = `第 ${state.currentSlide + 1} / ${sections.length} 節`;
+        btnPrevSlide.disabled = state.currentSlide <= 0;
+        btnNextSlide.disabled = state.currentSlide >= sections.length - 1;
+      }
+
+      function setMode(nextMode) {
+        state.mode = nextMode;
+        const isSlide = nextMode === "slide";
+        document.body.classList.toggle("slide-mode", isSlide);
+        btnModeReport.classList.toggle("is-active", !isSlide);
+        btnModeSlide.classList.toggle("is-active", isSlide);
+        updateSlideUI();
+        if (isSlide && window.scrollTo) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function goToSlide(idx) {
+        const clamped = Math.max(0, Math.min(sections.length - 1, idx));
+        state.currentSlide = clamped;
+        updateSlideUI();
+        if (window.scrollTo) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxCap.textContent = caption || "";
+        lightbox.hidden = false;
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+      }
+
+      btnModeReport.addEventListener("click", () => setMode("report"));
+      btnModeSlide.addEventListener("click", () => setMode("slide"));
+      btnPrint.addEventListener("click", () => window.print && window.print());
+      btnPrevSlide.addEventListener("click", () => goToSlide(state.currentSlide - 1));
+      btnNextSlide.addEventListener("click", () => goToSlide(state.currentSlide + 1));
+
+      tocLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const idx = parseInt(link.getAttribute("data-section"), 10);
+          if (state.mode === "slide") {
+            e.preventDefault();
+            goToSlide(idx);
+          } else {
+            state.currentSlide = idx;
+            updateSlideUI();
+          }
+        });
+      });
+
+      // Click-to-zoom lightbox on figures & AI screenshots
+      document.querySelectorAll("[data-lightbox-src]").forEach((wrap) => {
+        wrap.addEventListener("click", () => {
+          openLightbox(wrap.getAttribute("data-lightbox-src"), wrap.getAttribute("data-lightbox-cap"));
+        });
+      });
+
+      document.querySelectorAll(".ai-shot-real").forEach((img) => {
+        img.addEventListener("click", () => {
+          openLightbox(img.src, img.alt);
+        });
+      });
+
+      lightbox.addEventListener("click", closeLightbox);
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lightbox.hidden) {
+          closeLightbox();
+          return;
+        }
+        if (state.mode !== "slide") return;
+        if (e.key === "ArrowRight") {
+          goToSlide(state.currentSlide + 1);
+        } else if (e.key === "ArrowLeft") {
+          goToSlide(state.currentSlide - 1);
+        }
+      });
+
+      // Active TOC highlight on scroll in Report Mode
+      if (typeof IntersectionObserver !== "undefined") {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (state.mode !== "report") return;
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const idx = parseInt(entry.target.getAttribute("data-slide"), 10);
+                if (!Number.isNaN(idx)) {
+                  state.currentSlide = idx;
+                  tocLinks.forEach((link, i) => link.classList.toggle("is-active", i === idx));
+                }
+              }
+            });
+          },
+          { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      updateSlideUI();
+    })();
+  </script>
+</body>
+</html>

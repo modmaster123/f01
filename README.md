@@ -6,8 +6,9 @@
 
 ## 🔗 快速連結
 
-- **🎬 YouTube 介紹影片（3 分鐘內）**：`[待填入：請貼上您的 YouTube 影片連結，例如 https://youtu.be/xxxxxxxxxxx]`
-- **🌐 線上實作網頁（Live Demo）**：`[待填入：請貼上 Netlify Drop / GitHub Pages 公開網址]`
+- **🎬 YouTube 介紹影片（3 分鐘內）**：[https://www.youtube.com/watch?v=oscKcjg-5wY](https://www.youtube.com/watch?v=oscKcjg-5wY)
+- **🌐 線上實作網頁（Live Demo）**：[https://modmaster123.github.io/f01/](https://modmaster123.github.io/f01/)
+- **💻 GitHub 原始碼倉庫**：[https://github.com/modmaster123/f01](https://github.com/modmaster123/f01)
 - **📄 互動式專案簡報**：[專案簡報.html](./專案簡報.html)（支援完整簡報模式、投影片翻頁模式與列印 PDF）
 
 ![QuickTalk 系統首頁與四大情境圖卡總覽](./PixPin_2026-12-18_22-42-24.png)
